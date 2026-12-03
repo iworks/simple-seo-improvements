@@ -166,8 +166,8 @@ async function updateLibs() {
 		}
 		const result = await spawnAsync(
 			"git",
-			["pull"],
-			`git pull ${dir}`,
+			["-C", dir, "pull"],
+			`git -C ${dir} pull`,
 			false,
 		);
 		if (result.stdout.trim()) {
