@@ -126,6 +126,12 @@ Notes (grunt parity / differences from other iWorks plugins):
   (phpunit ^11 via Composer, dev dependency). Runs **without** a WordPress
   install: `tests/php/bootstrap.php` loads the plugin's pure PHP classes with a
   minimal set of WP function stubs.
+- CI (`.github/workflows/tests.yml`): PHPUnit matrix on PHP versions with
+  security support only (8.3–8.6, recheck each December) + a lint-only
+  (`php -l`) job on the declared minimum PHP 8.0 (EOL — never run the suite
+  there). PHPUnit stays on ^11 (tests use doc-comment `@dataProvider`,
+  removed in PHPUnit 12 — migrate to attributes before bumping). Checkout
+  uses `submodules: recursive` (options + rate are submodules).
 - Covered (unit tests in `tests/php/`):
     - `BaseAbstractTest.php` — base-abstract helpers: `compress_all_whitespaces`
       (whitespace collapsing), `clear_string` (HTML stripping + whitespace
