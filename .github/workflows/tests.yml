@@ -31,7 +31,7 @@ jobs:
         run: composer install --no-interaction --no-progress
 
       - name: Run unit tests
-        run: vendor/bin/phpunit --configuration tests/php/phpunit.xml --testdox
+        run: vendor/bin/phpunit --configuration tests/php/phpunit.xml --order-by=random --testdox
 
   lint-minimum-php:
     name: Syntax check (PHP 8.0, declared minimum)

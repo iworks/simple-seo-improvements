@@ -144,6 +144,11 @@ function get_post_mime_type( $id ) {
 function wp_make_link_relative( $url ) {
 	return preg_replace( '|^https?://[^/]+|i', '', $url );
 }
+if ( ! function_exists( 'esc_url' ) ) {
+	function esc_url( $url ) {
+		return htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' );
+	}
+}
 
 // --- Load plugin files -------------------------------------------------------
 

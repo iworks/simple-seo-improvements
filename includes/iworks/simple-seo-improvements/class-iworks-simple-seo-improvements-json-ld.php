@@ -780,7 +780,7 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 			);
 			if ( ! is_single() ) {
 				$data['breadcrumb'] = array(
-					'@id' => get_permalink() . '#breadcrumb',
+					'@id' => home_url( '/#breadcrumb' ),
 				);
 			}
 		}

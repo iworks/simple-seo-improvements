@@ -78,7 +78,11 @@ final class ExternalLinksTest extends TestCase {
 
 	protected function setUp(): void {
 		if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
-			$api = '/var/virtuals/wordpress/wp-includes/html-api/';
+			/**
+			 * Fixture copies of the WordPress HTML API (GPL, from WP core
+			 * wp-includes) so the test suite runs without a WP install.
+			 */
+			$api = __DIR__ . '/fixtures/html-api/';
 			foreach ( array(
 				'class-wp-html-attribute-token.php',
 				'class-wp-html-text-replacement.php',
@@ -91,7 +95,7 @@ final class ExternalLinksTest extends TestCase {
 			}
 		}
 		if ( ! function_exists( 'wp_has_noncharacters' ) ) {
-			require_once '/var/virtuals/wordpress/wp-includes/utf8.php';
+			require_once __DIR__ . '/fixtures/html-api/utf8.php';
 		}
 		if ( ! function_exists( 'wp_kses_uri_attributes' ) ) {
 			/**
