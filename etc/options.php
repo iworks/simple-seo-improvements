@@ -392,6 +392,51 @@ function iworks_simple_seo_improvements_options() {
 				'since'             => '1.5.2',
 			),
 			/**
+			 * noindex search results
+			 *
+			 * @since 2.4.0
+			 */
+			array(
+				'name'              => 'robots_search_noindex',
+				'type'              => 'checkbox',
+				'th'                => __( 'noindex for search results', 'simple-seo-improvements' ),
+				'default'           => 1,
+				'sanitize_callback' => 'absint',
+				'classes'           => array( 'switch-button' ),
+				'description'       => __( 'Add a "noindex, follow" robots meta tag to internal search results pages. Recommended: search results should not appear in search engines.', 'simple-seo-improvements' ),
+				'since'             => '2.4.0',
+			),
+			/**
+			 * noindex empty archives
+			 *
+			 * @since 2.4.0
+			 */
+			array(
+				'name'              => 'robots_empty_archives_noindex',
+				'type'              => 'checkbox',
+				'th'                => __( 'noindex for empty archives', 'simple-seo-improvements' ),
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+				'classes'           => array( 'switch-button' ),
+				'description'       => __( 'Add a "noindex, follow" robots meta tag to archive pages that contain no entries (empty term, date or author archives).', 'simple-seo-improvements' ),
+				'since'             => '2.4.0',
+			),
+			/**
+			 * llms.txt
+			 *
+			 * @since 2.4.0
+			 */
+			array(
+				'name'              => 'use_llms_txt',
+				'type'              => 'checkbox',
+				'th'                => __( 'Generate llms.txt', 'simple-seo-improvements' ),
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+				'classes'           => array( 'switch-button' ),
+				'description'       => __( 'Serve an llms.txt file describing this website for AI assistants. The file is generated dynamically at /llms.txt.', 'simple-seo-improvements' ),
+				'since'             => '2.4.0',
+			),
+			/**
 			 * Webmaster Tools verification
 			 *
 			 * @since 2.4.0

@@ -17,6 +17,8 @@ iworks_simple_seo_improvements_base_abstract         (abstract, simple-seo-impro
 ├── iworks_simple_seo_improvements_archives          (author/date robots)
 ├── iworks_simple_seo_improvements_attachments       (attachment redirect/noindex)
 ├── iworks_simple_seo_improvements_opensearch
+├── iworks_simple_seo_improvements_importer          (SEO meta importer, admin only)
+├── iworks_simple_seo_improvements_llms_txt          (llms.txt at /llms.txt)
 ├── iworks_simple_seo_improvements_prefixes          (category/tag URL prefix removal)
 ├── iworks_simple_seo_improvements_links             (external links: nofollow/target/class)
 └── iworks_simple_seo_improvements_json_ld           (large, standalone-ish)
@@ -61,11 +63,17 @@ $fields )` (admin meta-field rows), `get_module_file()`, `html_title( $text )`.
     - `init` → `action_init_set_options()` (conditional class loading, incl.
       JSON-LD), `maybe_load_index_now()` (line 738, key gen `get_indexnow_key()`
       line 724), `maybe_load_robots_txt()` (line 751 → `iworks_robots_txt`),
+      `maybe_load_llms_txt()` (→ `iworks_simple_seo_improvements_llms_txt`),
       `action_init_register_iworks_rate()` (priority `PHP_INT_MAX`);
     - `admin_init` → `admin_init()` (enqueues
-      `assets/scripts/admin/simple-seo-improvements{dev}.js`, line 202);
+      `assets/scripts/admin/simple-seo-improvements{dev}.js`, line 202, and
+      instantiates the SEO meta importer);
     - `wp_head` → `add_robots()` (line 402: builds `<meta name="robots">` from
-      per-post-type/archive options) and `filter_wp_head_add_html_head()`
+      per-post-type/archive options; since 2.4.0 short-circuits early for
+      search results (`robots_search_noindex`, default on) and empty
+      archives (`robots_empty_archives_noindex`, default off), printing a
+      `noindex, follow` tag via `get_noindex_follow_tag()`) and
+      `filter_wp_head_add_html_head()`
       (line 472, priority 0);
     - `wp_body_open` / `wp_footer` → custom body-start/body-end code
       (lines 613 / 626);
@@ -126,6 +134,22 @@ Every file: ABSPATH guard + own `require_once` of
   `exli:rel:nofollow`, `exli:target:blank`, `exli:class`).
 - **`class-iworks-simple-seo-improvements-opensearch.php`** — OpenSearch
   description document (option `opensearch_on`).
+- **`class-iworks-simple-seo-improvements-importer.php`** — SEO meta importer
+  (Tools -> SEO Import, option-free admin page; capability `manage_options`).
+  One-way copy of titles/descriptions from other SEO plugins (Yoast,
+  AIOSEO, Rank Math, SEOPress; allowlisted meta keys in `$sources`) into
+  the plugin's `iworks_simple_seo_improvements` meta. Batches of 100 via
+  `get_posts`; skips revisions/autosaves and post types not viewable on
+  the front end; never touches source keys; overwrite only with the
+  explicit checkbox. Wired in main class `admin_init()`. Only pages with
+  meta data for the source title key are offered (`detect_sources()`).
+- **`class-iworks-simple-seo-improvements-llms-txt.php`** — serves an
+  `llms.txt` document dynamically on `parse_request` (same pattern as
+  opensearch/index-now; option `use_llms_txt`): H1 site name, blockquote
+  description, `## Pages` section and one section per front-end-viewable
+  public post type (100 newest each), entries as
+  `- [title](url): excerpt`. Returns empty string when the site has no
+  name.
 - **`class-iworks-simple-seo-improvements-attachments.php`** — attachment
   page redirect (options `atta_redirect`, `atta_redirect_unattached`,
   injected into the attachment post-type settings section via the

@@ -123,6 +123,9 @@ function remove_query_arg( $keys, $uri ) {
 	return rtrim( $uri, '?&' );
 }
 function get_bloginfo( $show = '' ) {
+	if ( 'description' === $show ) {
+		return $GLOBALS['test_blog_description'] ?? '';
+	}
 	return 'Test Blog';
 }
 function wp_safe_redirect( $url, $status = 302 ) {

@@ -111,7 +111,10 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-s
 
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
-= 2.3.8 - 2026-xx-xx =
+= 2.4.0 - 2026-xx-xx =
+* **New Feature**: Added an SEO meta importer (Tools -> SEO Import): one-way copy of titles and descriptions from Yoast SEO, All in One SEO, Rank Math and SEOPress. Source data is never modified; existing values are only overwritten on explicit request.
+* **New Feature**: Added optional `noindex, follow` robots meta output for internal search results and for empty archive pages (term, date, author archives with no entries).
+* **New Feature**: Added `llms.txt` generation (served dynamically at /llms.txt): site name, description, and lists of pages and public post types for AI assistants.
 * **Bugfix**: Fixed LocalBusiness meta saving missing the capability check and autosave/revision guards.
 * **Bugfix**: Fixed empty `<link rel="icon">` tags being printed when the default site icon attachment was missing or broken.
 * **Bugfix**: Fixed robots.txt Allow/Disallow options losing line breaks when saved (`sanitize_text_field` was applied instead of `sanitize_textarea_field`), which merged all entries into one invalid line.

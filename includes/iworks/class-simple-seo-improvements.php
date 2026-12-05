@@ -86,6 +86,7 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 		add_action( 'init', array( $this, 'action_init_set_options' ) );
 		add_action( 'init', array( $this, 'maybe_load_index_now' ) );
 		add_action( 'init', array( $this, 'maybe_load_robots_txt' ) );
+		add_action( 'init', array( $this, 'maybe_load_llms_txt' ) );
 		add_action( 'init', array( $this, 'action_init_register_iworks_rate' ), PHP_INT_MAX );
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
 		add_action( 'wp_head', array( $this, 'add_robots' ) );
@@ -184,6 +185,8 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 	 * @since 1.0.6
 	 */
 	public function admin_init() {
+		require_once $this->base . '/iworks/simple-seo-improvements/class-iworks-simple-seo-improvements-importer.php';
+		new iworks_simple_seo_improvements_importer();
 		add_filter(
 			'iworks_simple_seo_improvements_get_pages',
 			array( $this, 'filter_get_pages' )
@@ -421,6 +424,28 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 		if ( is_admin() ) {
 			return;
 		}
+		/**
+		 * noindex for search results
+		 *
+		 * @since 2.4.0
+		 */
+		if ( is_search() ) {
+			if ( $this->get_noindex_special_option( 'robots_search_noindex' ) ) {
+				echo $this->get_noindex_follow_tag();
+			}
+			return;
+		}
+		/**
+		 * noindex for empty archives
+		 *
+		 * @since 2.4.0
+		 */
+		if ( is_archive() && ! have_posts() ) {
+			if ( $this->get_noindex_special_option( 'robots_empty_archives_noindex' ) ) {
+				echo $this->get_noindex_follow_tag();
+			}
+			return;
+		}
 		$post_type = null;
 		/**
 		 * home page
@@ -458,6 +483,30 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 			esc_attr( implode( ', ', $robots ) ),
 			PHP_EOL
 		);
+	}
+
+	/**
+	 * Check a noindex special-page option, tolerating a missing options object.
+	 *
+	 * @since 2.4.0
+	 * @param string $name Option name.
+	 * @return bool
+	 */
+	private function get_noindex_special_option( $name ) {
+		if ( ! is_a( $this->options, 'iworks_options' ) ) {
+			return false;
+		}
+		return (bool) $this->options->get_option( $name );
+	}
+
+	/**
+	 * Build a "noindex, follow" robots meta tag.
+	 *
+	 * @since 2.4.0
+	 * @return string The meta tag followed by a newline.
+	 */
+	protected function get_noindex_follow_tag() {
+		return sprintf( '<meta name="robots" content="noindex, follow">%s', PHP_EOL );
 	}
 
 		/**
@@ -799,6 +848,18 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 		if ( ! empty( $this->options->get_option( 'robots_txt' ) ) ) {
 			require_once $this->base . '/iworks/simple-seo-improvements/class-iworks-robots-txt.php';
 			new iworks_simple_seo_improvements_robots_txt();
+		}
+	}
+
+		/**
+		 * llms.txt
+		 *
+		 * @since 2.4.0
+		 */
+	public function maybe_load_llms_txt() {
+		if ( ! empty( $this->options->get_option( 'use_llms_txt' ) ) ) {
+			require_once $this->base . '/iworks/simple-seo-improvements/class-iworks-simple-seo-improvements-llms-txt.php';
+			new iworks_simple_seo_improvements_llms_txt();
 		}
 	}
 

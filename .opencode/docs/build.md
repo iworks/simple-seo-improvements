@@ -218,6 +218,21 @@ Notes (grunt parity / differences from other iWorks plugins):
       intentionally excluded — raw admin HTML by design. - `OptionsConfigTest.php` — robots.txt allow defaults (expected paths,
       newline separation), deprecated robots aliases return identical values,
       `iworks_seo_improvements_no_sanitization` passthrough.
+    - `ImporterTest.php` — SEO meta importer: title/description copy with
+      tag stripping, no-overwrite default vs explicit overwrite flag,
+      source keys untouched, revision/autosave skip, non-viewable post type
+      skip, empty-source skip, batched `import_source()` count.
+    - `LlmsTxtTest.php` — llms.txt builder: H1 site name, Pages section
+      with excerpts, per-post-type sections, non-viewable types excluded,
+      tags stripped from titles/excerpts, name-only site still serves.
+    - `RobotsNoindexTest.php` — noindex guards in `add_robots()`: search
+      results and empty archives print `noindex, follow` only when the
+      option is on; disabled/missing option and non-empty archives print
+      nothing.
+    - `PubliclyQueryableTest.php` — `is_post_type_viewable_on_front_end()`:
+      builtin types follow `public`, custom types follow
+      `publicly_queryable` (core registers `page` with
+      `publicly_queryable = false` — must stay viewable).
 - Not covered (needs a WP integration environment): JSON-LD
   output, robots.txt hooking, admin pages. jshint was dropped with Grunt; the
   bundler runs prettier instead and `node --check` on the bundle works as a

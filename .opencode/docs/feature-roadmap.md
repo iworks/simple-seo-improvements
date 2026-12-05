@@ -1,7 +1,8 @@
 # Feature roadmap — candidates from the WordPress.org "seo" tag survey
 
 > Comparison basis: feature sets of SEOPress, The SEO Framework, SiteSEO,
-> SureRank, and SEO SIMPLE PACK (surveyed 2026-11), filtered against features
+> SureRank, SEO SIMPLE PACK (surveyed 2026-11), and Rank Math (surveyed
+> 2026-12, plugin 1.0.283), filtered against features
 > this plugin already has (meta title/description/robots, OG/Twitter,
 > JSON-LD LocalBusiness/Article, XML sitemap + images, robots.txt editor +
 > AI-crawler blocking, IndexNow, link rewriting, category/tag prefix removal,
@@ -14,42 +15,63 @@
 > - **nice** — differentiators that stay lightweight; pick selectively
 > - **wish** — showcase/future ideas; heavy or out of character for "Simple"
 
+## Rank Math cross-check (2026-12)
+
+Full comparison against https://pl.wordpress.org/plugins/seo-by-rank-math/
+confirmed the tiering below. Parity already exists for: meta title/desc/robots
+(per type + term), OG/Twitter, LocalBusiness/Article JSON-LD, robots.txt
+editing + AI-crawler blocking, IndexNow (Bing), external link attributes,
+attachment handling, WMT codes, sitemap with images. We beat Rank Math on
+"Tested up to" (7.2 vs 7.1.5) and on telemetry (zero external services vs
+seven). Deliberately skipped (wish tier, anti-bloat): redirect manager +
+404 monitor, content analysis, Content AI, keyword suggestions, Search
+Console dashboards, AI visibility, role manager, white label.
+
+Top priorities from the cross-check (specs at the end of this document):
+
+1. **SEO meta importer** (Yoast/AIOSEO/Rank Math/SEOPress) — closes the
+   last open _must_ item; Rank Math's headline UX.
+2. **noindex for search results + empty term archives** — closes the
+   remaining "partially done" item.
+3. **`llms.txt`** — differentiator; Rank Math does not ship it.
+
 ## Must
 
-| Feature                                                                                             | Who has it                            | Notes                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ~~Custom canonical URL per post/term~~ — **declined**                                               | SEOPress, TSF, SureRank, SiteSEO, SSP | Decided against: WP core already prints a canonical for singular pages; per-term canonical is a niche case for a "simple" plugin                                                                                              |
-| Webmaster tools verification codes (GSC, Bing, Yandex, Pinterest) — **DONE in 2.4.0**               | all 5                                 | Shipped: options `wmt_google`/`wmt_bing`/`wmt_yandex`/`wmt_pinterest`, meta tags in `filter_wp_head_add_html_head()`                                                                                                          |
-| Attachment handling (redirect attachment pages to parent, noindex attachments) — **DONE in 2.4.0**  | SEOPress, SureRank, TSF               | Shipped: class `attachments`, options `atta_redirect` + `atta_redirect_unattached` (nothing/home), injected via `iworks/simple-seo-improvements/add_post_type_options/opts`; noindex covered by existing `attachment_noindex` |
-| Per-page-type default noindex (search, paged, empty categories, date archives) — **partially done** | TSF, SSP                              | Remaining gaps only: `is_search()` and empty term archives; singular/author/date/term coverage already exists                                                                                                                 |
-| Import/export settings + migration from Yoast/AIOSEO/Rank Math                                      | SEOPress, SiteSEO, SureRank           | Barrier to entry for switchers; good ops anyway                                                                                                                                                                               |
+| Feature                                                                                                         | Who has it                             | Notes                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Custom canonical URL per post/term~~ — **declined**                                                           | SEOPress, TSF, SureRank, SiteSEO, SSP  | Decided against: WP core already prints a canonical for singular pages; per-term canonical is a niche case for a "simple" plugin                                                                                              |
+| Webmaster tools verification codes (GSC, Bing, Yandex, Pinterest) — **DONE in 2.4.0**                           | all 5                                  | Shipped: options `wmt_google`/`wmt_bing`/`wmt_yandex`/`wmt_pinterest`, meta tags in `filter_wp_head_add_html_head()`                                                                                                          |
+| Attachment handling (redirect attachment pages to parent, noindex attachments) — **DONE in 2.4.0**              | SEOPress, SureRank, TSF                | Shipped: class `attachments`, options `atta_redirect` + `atta_redirect_unattached` (nothing/home), injected via `iworks/simple-seo-improvements/add_post_type_options/opts`; noindex covered by existing `attachment_noindex` |
+| Per-page-type default noindex (search, paged, empty categories, date archives) — **partially done, spec below** | TSF, SSP, Rank Math                    | Remaining gaps only: `is_search()` and empty term archives; singular/author/date/term coverage already exists                                                                                                                 |
+| Import/export settings + migration from Yoast/AIOSEO/Rank Math — **spec below**                                 | SEOPress, SiteSEO, SureRank, Rank Math | Barrier to entry for switchers; good ops anyway; Rank Math's headline UX                                                                                                                                                      |
 
 ## OK
 
-| Feature                                                     | Who has it                       | Notes                                                        |
-| ----------------------------------------------------------- | -------------------------------- | ------------------------------------------------------------ |
-| Breadcrumbs (output + BreadcrumbList JSON-LD)               | SEOPress, TSF, SiteSEO, SureRank | Fits existing JSON-LD infrastructure                         |
-| Primary term/category selection                             | TSF, SEOPress PRO, SiteSEO       | Small UX feature, big sitemap/schema payoff                  |
-| Disable/redirect author archives (301 or disable)           | TSF, SSP                         | Complements existing archive meta robots                     |
-| Image SEO: auto `alt`/`title` from filename                 | SEOPress, SureRank, SiteSEO      | Cheap, popular; fits sitemap-images work                     |
-| `llms.txt` generation (AI-readiness)                        | SEOPress, SureRank, SiteSEO      | Sibling to existing AI-crawler blocking — thematic coherence |
-| Google Analytics / GA4 / GTM snippet field                  | SEOPress, SSP, SiteSEO           | Merges with existing custom-code injection; just a preset    |
-| SERP / social preview in the metabox (Google snippet, FB/X) | SEOPress, SiteSEO, SureRank      | UX polish for existing fields, no new SEO surface            |
-| WP-CLI commands (flush sitemap, export settings)            | SEOPress                         | Project already ships WP-CLI-friendly tooling                |
+| Feature                                                     | Who has it                                  | Notes                                                                      |
+| ----------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------------------------- |
+| Breadcrumbs (output + BreadcrumbList JSON-LD)               | SEOPress, TSF, SiteSEO, SureRank, Rank Math | Fits existing JSON-LD infrastructure (schema part already exists)          |
+| Primary term/category selection                             | TSF, SEOPress PRO, SiteSEO                  | Small UX feature, big sitemap/schema payoff                                |
+| Disable/redirect author archives (301 or disable)           | TSF, SSP                                    | Complements existing archive meta robots                                   |
+| Image SEO: auto `alt`/`title` from filename                 | SEOPress, SureRank, SiteSEO, Rank Math      | Cheap, popular; fits sitemap-images work                                   |
+| `llms.txt` generation (AI-readiness) — **spec below**       | SEOPress, SureRank, SiteSEO                 | Sibling to existing AI-crawler blocking; NOT in Rank Math — differentiator |
+| Google Analytics / GA4 / GTM snippet field                  | SEOPress, SSP, SiteSEO                      | Merges with existing custom-code injection; just a preset                  |
+| SERP / social preview in the metabox (Google snippet, FB/X) | SEOPress, SiteSEO, SureRank                 | UX polish for existing fields, no new SEO surface                          |
+| First-run setup / onboarding notice                        | Rank Math (wizard), SureRank                | One-time admin notice walking through the 4 global modes; no new storage   |
+| WP-CLI commands (flush sitemap, export settings)            | SEOPress                                    | Project already ships WP-CLI-friendly tooling                              |
 
 ## Nice
 
-| Feature                                             | Who has it                       | Notes                                                    |
-| --------------------------------------------------- | -------------------------------- | -------------------------------------------------------- |
-| Google News sitemap / video sitemap                 | SEOPress PRO, SiteSEO PRO        | Extends existing sitemap class; medium effort            |
-| Custom JSON-LD injection + FAQ/How-to schema        | SEOPress, SureRank, SiteSEO      | Extends existing JSON-LD work                            |
-| IndexNow history/log + all engines (Yandex, Seznam) | SEOPress, SiteSEO                | Seznam class already exists; log UI is the missing layer |
-| RSS feed footer / before-content options            | SEOPress, SureRank               | Tiny feature, cheap to ship                              |
-| Per-author SEO fields on profile screen             | TSF, SureRank                    | Complements author-archive meta                          |
-| Color-coded SEO status column in post lists         | TSF, SureRank                    | Awareness without full content analysis                  |
-| Bulk edit / quick edit of SEO fields                | TSF, SEOPress                    |                                                          |
-| Multisite (network) support                         | SEOPress, TSF, SiteSEO           | Growing ask                                              |
-| Multilingual (WPML/Polylang) sitemap + hreflang     | SEOPress, TSF, SiteSEO, SureRank | Medium-high effort                                       |
+| Feature                                             | Who has it                             | Notes                                                            |
+| --------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------- |
+| Google News sitemap / video sitemap                 | SEOPress PRO, SiteSEO PRO              | Extends existing sitemap class; medium effort                    |
+| Custom JSON-LD injection + FAQ/How-to schema        | SEOPress, SureRank, SiteSEO, Rank Math | Extends existing JSON-LD work; RM ships FAQ/HowTo as free blocks |
+| IndexNow history/log + all engines (Yandex, Seznam) | SEOPress, SiteSEO                      | Seznam class already exists; log UI is the missing layer         |
+| RSS feed footer / before-content options            | SEOPress, SureRank                     | Tiny feature, cheap to ship                                      |
+| Per-author SEO fields on profile screen             | TSF, SureRank                          | Complements author-archive meta                                  |
+| Color-coded SEO status column in post lists         | TSF, SureRank                          | Awareness without full content analysis                          |
+| Bulk edit / quick edit of SEO fields                | TSF, SEOPress                          |                                                                  |
+| Multisite (network) support                         | SEOPress, TSF, SiteSEO                 | Growing ask                                                      |
+| Multilingual (WPML/Polylang) sitemap + hreflang     | SEOPress, TSF, SiteSEO, SureRank       | Medium-high effort                                               |
 
 ## Wish
 
@@ -74,3 +96,62 @@ every credibility gap against the free tiers of SureRank/SEOPress. Items in
 (JSON-LD class, sitemap class, options framework) without adding admin weight.
 **Redirect manager** is the single most-requested feature in the category, but
 only take it on as a deliberate scope decision.
+
+## Specs — top 3 from the Rank Math cross-check
+
+### Spec 1: SEO meta importer (2.4.0 candidate)
+
+**Goal:** switchers from Yoast / AIOSEO / Rank Math / SEOPress keep their
+titles and descriptions without re-typing.
+
+- **Trigger:** admin page under Settings, capability `manage_options`,
+  nonce-protected (capability-permission-checks skill).
+- **Detection:** probe for source meta keys on real posts before offering
+  the import: `_yoast_wpseo_title` / `_yoast_wpseo_metadesc` (Yoast, also
+  already read as fallback by `get_data()`), `_aioseo_title` /
+  `_aioseo_description`, `rank_math_title` / `rank_math_description`,
+  `_seopress_titles_title` / `_seopress_titles_desc`.
+- **Mapping:** copy into the plugin's per-post `iworks_simple_seo_improvements`
+  meta array (`title`, `description`) with `sanitize_text_field`; count
+  affected posts per post type and show the numbers before the run.
+- **Run:** batched via `WP_Query` + direct meta read/write through the
+  existing `update_single_post_meta()`; process in chunks (100) with a
+  progress count; never touch terms in v1.
+- **Safety:** one-way copy only — never delete source keys, never overwrite
+  a non-empty target (configurable "overwrite" checkbox, default off).
+- **Skip:** post types not viewable on the front end
+  (`is_post_type_viewable_on_front_end()`), revisions/autosaves.
+
+### Spec 2: noindex search results + empty term archives (2.4.0 candidate)
+
+**Goal:** close the remaining "partially done" per-type defaults gap
+(Rank Math free ships both).
+
+- **Search noindex:** option `robots_search_noindex` (checkbox, default 1
+  for new installs); in the robots head filter, when `is_search()` output
+  `<meta name="robots" content="noindex, follow">`.
+- **Empty archives noindex:** option `robots_empty_archives_noindex`
+  (checkbox, default 0); when `is_archive()` and the loop has no posts
+  (`! have_posts()`), output the same tag. Term archives, date and author
+  archives all flow through one check, so it is a single guard in the
+  archives/robots path, not per-type options.
+- **Naming:** follow the existing `robots_*` option convention so the
+  options framework default `sanitize_text_field` applies.
+- **Docs:** update readme Key Features + classes.md.
+
+### Spec 3: `llms.txt` (2.4.0/2.5.0 candidate)
+
+**Goal:** AI-readiness differentiator; sibling to the AI-crawler blocking
+feature; Rank Math does not offer it.
+
+- **Generation:** static file written to `llms.txt` in the site root via
+  WP_Filesystem on save + on `save_post` of a "generator page"
+  (capability-gated; filesystem-security skill: confined to ABSPATH root,
+  `wp_delete_file` on deactivation option).
+- **Content:** H1 site name, blockquote site description, then sections:
+  pages (from `get_pages`), public post types (viewable only), with title
+    - permalink + excerpt. All output escaped; links absolute.
+- **Option:** `use_llms_txt` checkbox in the robots.txt settings group;
+  reuses the existing "write to site root" pattern from the sitemap work.
+- **Failure mode:** if the root is not writable, show an admin notice with
+  the copy-paste content instead of failing silently.
