@@ -722,7 +722,7 @@ function iworks_simple_seo_improvements_options() {
 			array(
 				'name'    => 'json_org_name',
 				'type'    => 'text',
-				'th'      => __( 'Organization name', 'simple-seo-improvements' ),
+				'th'      => __( 'Organization Name', 'simple-seo-improvements' ),
 				'classes' => array(
 					'large-text',
 				),
@@ -732,7 +732,7 @@ function iworks_simple_seo_improvements_options() {
 			array(
 				'name'        => 'json_org_alt',
 				'type'        => 'text',
-				'th'          => __( 'Alternate organization name', 'simple-seo-improvements' ),
+				'th'          => __( 'Alternate Organization Name', 'simple-seo-improvements' ),
 				'description' => __( 'Use the alternate organization name for acronyms, or a shorter version of your organization\'s name.', 'simple-seo-improvements' ),
 				'classes'     => array(
 					'large-text',
@@ -742,7 +742,7 @@ function iworks_simple_seo_improvements_options() {
 			array(
 				'name'              => 'json_org_img',
 				'type'              => 'image',
-				'th'                => __( 'Organization logo', 'simple-seo-improvements' ),
+				'th'                => __( 'Organization Logo', 'simple-seo-improvements' ),
 				'sanitize_callback' => 'intval',
 				'max-width'         => 64,
 				'since'             => '2.0.0',

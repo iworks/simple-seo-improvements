@@ -34,7 +34,7 @@ if ( ! function_exists( 'get_posts' ) ) {
 	}
 }
 if ( ! function_exists( 'get_permalink' ) ) {
-	function get_permalink( $post ) {
+	function get_permalink( $post = null ) {
 		$id = is_object( $post ) ? $post->ID : $post;
 		return 'https://example.test/?p=' . $id;
 	}

@@ -6,6 +6,36 @@ if ( ! defined( 'WPINC' ) ) {
 <script>
 window.simple_seo_improvements = window.simple_seo_improvements || [];
 window.simple_seo_improvements.local_business = window.simple_seo_improvements.local_business || [];
+window.simple_seo_improvements.local_business.select_image = function() {
+	jQuery('.simple-seo-improvements-select-image').off('click').on('click', function(event) {
+		event.preventDefault();
+		var target = jQuery(this).data('target');
+		var frame = wp.media({
+			title: '<?php echo esc_js( __( 'Select Image', 'simple-seo-improvements' ) ); ?>',
+			multiple: false
+		});
+		frame.on('select', function() {
+			var attachment = frame.state().get('selection').first().toJSON();
+			jQuery('#' + target).val(attachment.id);
+			jQuery('#' + target + '-preview').html('<img src="' + (attachment.sizes && attachment.sizes.thumbnail ? attachment.sizes.thumbnail.url : attachment.url) + '" alt="" />');
+		});
+		frame.open();
+	});
+};
+window.simple_seo_improvements.local_business.remove_image = function() {
+	jQuery('.simple-seo-improvements-remove-image').off('click').on('click', function(event) {
+		event.preventDefault();
+		var target = jQuery(this).data('target');
+		jQuery('#' + target).val('');
+		jQuery('#' + target + '-preview').empty();
+	});
+};
+jQuery( document ).ready( function($) {
+	window.simple_seo_improvements.local_business.select_image();
+	window.simple_seo_improvements.local_business.remove_image();
+});
+</script>
+<script>
 window.simple_seo_improvements.local_business.delete_type_row = function() {
 	jQuery('.simple-seo-improvements-local-business-delete').on('click', function() {
 		jQuery(this).closest('tr').detach();
@@ -140,6 +170,25 @@ foreach ( $args['fields'] as $group ) {
 					);
 				}
 				echo '</select>';
+				break;
+			case 'image':
+				$input_id = sprintf( '%s-%s', esc_attr( $args['name'] ), esc_attr( $name ) );
+				?>
+<input type="hidden" id="<?php echo esc_attr( $input_id ); ?>" name="<?php echo esc_attr( $args['name'] ); ?>[<?php echo esc_attr( $name ); ?>]" value="<?php echo esc_attr( $value ); ?>" >
+<span id="<?php echo esc_attr( $input_id ); ?>-preview">
+				<?php
+				if ( 0 < intval( $value ) ) {
+					echo wp_get_attachment_image( intval( $value ), 'thumbnail' );
+				}
+				?>
+</span>
+<button type="button" class="button simple-seo-improvements-select-image" data-target="<?php echo esc_attr( $input_id ); ?>">
+	<?php esc_html_e( 'Select Image', 'simple-seo-improvements' ); ?>
+</button>
+<button type="button" class="button-link simple-seo-improvements-remove-image" data-target="<?php echo esc_attr( $input_id ); ?>">
+	<?php esc_html_e( 'Remove', 'simple-seo-improvements' ); ?>
+</button>
+				<?php
 				break;
 		}
 		?>

@@ -239,6 +239,11 @@ Notes (grunt parity / differences from other iWorks plugins):
       builtin types follow `public`, custom types follow
       `publicly_queryable` (core registers `page` with
       `publicly_queryable = false` — must stay viewable).
+    - `LocalBusinessTest.php` — LocalBusiness JSON-LD: `priceRange` and
+      `image` emission (ImageObject with url/dimensions), missing
+      attachment skipped, XSS payload stripped from `priceRange`, save
+      path sanitization (`sanitize_text_field` + `intval`), invalid image
+      id dropped, save skipped without a valid nonce.
 - Not covered (needs a WP integration environment): JSON-LD
   output, robots.txt hooking, admin pages. jshint was dropped with Grunt; the
   bundler runs prettier instead and `node --check` on the bundle works as a

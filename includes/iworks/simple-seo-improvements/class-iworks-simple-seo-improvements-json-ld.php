@@ -194,7 +194,15 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 				'type'   => 'text',
 				'label'  => esc_html__( 'Contact Data', 'simple-seo-improvements' ),
 				'fields' => array(
-					'telephone' => esc_html__( 'Telephone', 'simple-seo-improvements' ),
+					'telephone'  => esc_html__( 'Telephone', 'simple-seo-improvements' ),
+					'priceRange' => esc_html__( 'Price Range', 'simple-seo-improvements' ),
+				),
+			),
+			'image'                     => array(
+				'type'   => 'image',
+				'label'  => esc_html__( 'Image', 'simple-seo-improvements' ),
+				'fields' => array(
+					'image' => esc_html__( 'Business Image', 'simple-seo-improvements' ),
 				),
 			),
 			'geo'                       => array(
@@ -1128,6 +1136,31 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 			$data['telephone'] = $this->clear_string( $value['telephone'] );
 		}
 		/**
+		 * priceRange
+		 *
+		 * @since 2.4.0
+		 */
+		if (
+			isset( $value['priceRange'] )
+			&& $value['priceRange']
+		) {
+			$data['priceRange'] = $this->clear_string( $value['priceRange'] );
+		}
+		/**
+		 * image
+		 *
+		 * @since 2.4.0
+		 */
+		if (
+			isset( $value['image'] )
+			&& 0 < intval( $value['image'] )
+		) {
+			$image = $this->get_part_image_object( intval( $value['image'] ), '#localbusinessimage' );
+			if ( ! empty( $image ) ) {
+				$data['image'] = $image;
+			}
+		}
+		/**
 		 * geo
 		 */
 		if (
@@ -1425,6 +1458,7 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 	 * @return void
 	 */
 	public function meta_box_html_local_business( $post ) {
+		wp_enqueue_media();
 		$this->set_local_business_data();
 		$file  = dirname( __DIR__, 3 );
 		$file .= '/assets/templates/meta-boxes/localbusiness.php';
@@ -1517,6 +1551,12 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 								}
 								$data[ $name ][ $subkey ] = $value[ $name ][ $subkey ];
 							}
+						}
+						break;
+					case 'image':
+						$v = isset( $value[ $name ] ) ? intval( $value[ $name ] ) : 0;
+						if ( 0 < $v ) {
+							$data[ $name ] = $v;
 						}
 						break;
 				}

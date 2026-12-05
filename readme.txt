@@ -118,6 +118,7 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-s
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
 = 2.4.0 - 2026-12-05 =
+* **Improvement**: LocalBusiness structured data now supports the fields requested in [#3](https://github.com/iworks/simple-seo-improvements/issues/3): `priceRange` (text field) and `image` (media library picker, emitted as an `ImageObject` with dimensions and caption). `OpeningHoursSpecification` has been available since 2.0.0.
 * **Bugfix**: Fixed a dangling `breadcrumb` JSON-LD reference on pages with a featured thumbnail: the `WebPage` node pointed to a non-existent `{permalink}#breadcrumb` id instead of the actual `BreadcrumbList` node (`{home}#breadcrumb`), which made Google Search Console report a critical "missing field: itemListElement" error. Fixes [#18](https://github.com/iworks/simple-seo-improvements/issues/18). Props for [anoriell - Katarzyna Janoska](https://github.com/anoriell).
 * **New Feature**: Added an SEO meta importer (Tools -> SEO Import): one-way copy of titles and descriptions from Yoast SEO, All in One SEO, Rank Math and SEOPress. Source data is never modified; existing values are only overwritten on explicit request.
 * **New Feature**: Added optional `noindex, follow` robots meta output for internal search results and for empty archive pages (term, date, author archives with no entries).

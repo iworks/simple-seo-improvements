@@ -105,7 +105,12 @@ PostalAddress, ImageObject. Hooks `simple_seo_improvements_wp_head`,
 `add_meta_boxes`, `save_post`; renders the LocalBusiness meta box from
 `assets/templates/meta-boxes/localbusiness.php` (nonce
 `simple-seo-improvements-local-business`, repeatable `type[]` rows via
-`wp.template('local-business-type')`).
+`wp.template('local-business-type')`). LocalBusiness emits `address`
+(PostalAddress), `telephone`, `priceRange` and `image` (media-library
+picker, attachment ID sanitized to int, emitted as an inline ImageObject
+with `#localbusinessimage` id; skipped when the attachment has no image
+src) plus `openingHoursSpecification` (per-day opens/closes, days with
+identical hours merged, `dayOfWeek` arrays).
 
 ## Other feature classes (includes/iworks/simple-seo-improvements/)
 
