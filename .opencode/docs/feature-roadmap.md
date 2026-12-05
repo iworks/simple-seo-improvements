@@ -1,8 +1,9 @@
 # Feature roadmap — candidates from the WordPress.org "seo" tag survey
 
 > Comparison basis: feature sets of SEOPress, The SEO Framework, SiteSEO,
-> SureRank, SEO SIMPLE PACK (surveyed 2026-11), and Rank Math (surveyed
-> 2026-12, plugin 1.0.283), filtered against features
+> SureRank, SEO SIMPLE PACK (surveyed 2026-11), Rank Math (surveyed
+> 2026-12, plugin 1.0.283), and Yoast SEO (surveyed 2026-12, plugin 29.0),
+> filtered against features
 > this plugin already has (meta title/description/robots, OG/Twitter,
 > JSON-LD LocalBusiness/Article, XML sitemap + images, robots.txt editor +
 > AI-crawler blocking, IndexNow, link rewriting, category/tag prefix removal,
@@ -35,6 +36,25 @@ Top priorities from the cross-check (specs at the end of this document):
    remaining "partially done" item.
 3. **`llms.txt`** — differentiator; Rank Math does not ship it.
 
+## Yoast cross-check (2026-12)
+
+Full comparison against https://pl.wordpress.org/plugins/wordpress-seo/
+(plugin 29.0, free vs paid split noted). Parity already exists for: meta
+title/desc/robots, OG/Twitter, JSON-LD (LocalBusiness/Article), XML sitemap
+with images, robots.txt editing, llms.txt (both shipped 2.4.0 — it is now
+table stakes; Yoast lists it in its wp.org tags), meta import from other
+plugins, WMT verification, attachment handling, custom code injection,
+archives meta. Notable: Yoast puts **IndexNow** and **AI-crawler blocking
+(bot blocker)** behind paid plans — we ship both free; keep this in
+readme/marketing. Yoast's 29.0 "schema aggregation for NLWeb"
+(schemamap.xml, deduplicated graph for AI agents) is the one genuinely new
+idea worth tracking (wish tier below); Abilities API exposure is a
+lighter-weight differentiator candidate. Deliberately skipped
+(anti-bloat): content/readability analysis, AI generate/optimize/summarize,
+SEO roles, redirects manager (Premium), internal-linking suggestions,
+crawl settings suite, cornerstone workflows, Semrush/Wincher integrations,
+Google Docs add-on, front-end SEO inspector (Premium).
+
 ## Must
 
 | Feature                                                                                                         | Who has it                             | Notes                                                                                                                                                                                                                         |
@@ -56,7 +76,7 @@ Top priorities from the cross-check (specs at the end of this document):
 | `llms.txt` generation (AI-readiness) — **spec below**       | SEOPress, SureRank, SiteSEO                 | Sibling to existing AI-crawler blocking; NOT in Rank Math — differentiator |
 | Google Analytics / GA4 / GTM snippet field                  | SEOPress, SSP, SiteSEO                      | Merges with existing custom-code injection; just a preset                  |
 | SERP / social preview in the metabox (Google snippet, FB/X) | SEOPress, SiteSEO, SureRank                 | UX polish for existing fields, no new SEO surface                          |
-| First-run setup / onboarding notice                        | Rank Math (wizard), SureRank                | One-time admin notice walking through the 4 global modes; no new storage   |
+| First-run setup / onboarding notice                         | Rank Math (wizard), SureRank                | One-time admin notice walking through the 4 global modes; no new storage   |
 | WP-CLI commands (flush sitemap, export settings)            | SEOPress                                    | Project already ships WP-CLI-friendly tooling                              |
 
 ## Nice
@@ -75,18 +95,19 @@ Top priorities from the cross-check (specs at the end of this document):
 
 ## Wish
 
-| Feature                                                    | Who has it                              | Notes                                                                       |
-| ---------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
-| Redirect manager (301/302, 404 monitor)                    | SEOPress PRO, SureRank PRO, SiteSEO PRO | Most-requested in the category, but big scope (DB tables, cron, logging)    |
-| Content analysis / readability + keyword scoring           | SEOPress, SiteSEO, SureRank             | The Yoast-defining feature; heavy, opinionated                              |
-| AI generation of titles/descriptions                       | SEOPress PRO, SureRank, SiteSEO PRO     | Requires provider API + cost governance (ai-llm-integration-security skill) |
-| Search Console integration / statistics dashboard          | SEOPress PRO, SureRank, SiteSEO PRO     | External OAuth, data storage — separate plugin's worth of scope             |
-| Broken link checker                                        | SEOPress PRO, SureRank PRO              | CPU/crawl-heavy; poor fit for a lightweight plugin                          |
-| Site audit / SEO checks dashboard                          | SureRank, SEOPress PRO, SiteSEO PRO     |                                                                             |
-| Internal linking suggestions                               | SEOPress PRO, SureRank                  |                                                                             |
-| Schema builder for many types (Event, Recipe, JobPosting…) | SEOPress PRO, SiteSEO PRO               |                                                                             |
-| MCP server / Abilities API exposure                        | SEOPress, SureRank                      | Forward-looking; see wp-abilities-api skill                                 |
-| White label                                                | SEOPress, TSF                           |                                                                             |
+| Feature                                                    | Who has it                              | Notes                                                                                                                       |
+| ---------------------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Redirect manager (301/302, 404 monitor)                    | SEOPress PRO, SureRank PRO, SiteSEO PRO | Most-requested in the category, but big scope (DB tables, cron, logging)                                                    |
+| Content analysis / readability + keyword scoring           | SEOPress, SiteSEO, SureRank             | The Yoast-defining feature; heavy, opinionated                                                                              |
+| AI generation of titles/descriptions                       | SEOPress PRO, SureRank, SiteSEO PRO     | Requires provider API + cost governance (ai-llm-integration-security skill)                                                 |
+| Search Console integration / statistics dashboard          | SEOPress PRO, SureRank, SiteSEO PRO     | External OAuth, data storage — separate plugin's worth of scope                                                             |
+| Broken link checker                                        | SEOPress PRO, SureRank PRO              | CPU/crawl-heavy; poor fit for a lightweight plugin                                                                          |
+| Site audit / SEO checks dashboard                          | SureRank, SEOPress PRO, SiteSEO PRO     |                                                                                                                             |
+| Internal linking suggestions                               | SEOPress PRO, SureRank                  |                                                                                                                             |
+| Schema builder for many types (Event, Recipe, JobPosting…) | SEOPress PRO, SiteSEO PRO               |                                                                                                                             |
+| MCP server / Abilities API exposure                        | SEOPress, SureRank, Yoast               | Forward-looking; see wp-abilities-api skill. Yoast now ships abilities that read/update SEO data within WP user permissions |
+| Schema aggregation / schemamap.xml for AI agents (NLWeb)   | Yoast (29.0)                            | Deduplicated JSON-LD graph served in one request; sibling of llms.txt; could reuse existing JSON-LD output                  |
+| White label                                                | SEOPress, TSF                           |                                                                                                                             |
 
 ## Suggested reading
 

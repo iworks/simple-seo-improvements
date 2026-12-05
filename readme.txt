@@ -38,6 +38,8 @@ You can prevent the indexing of unwanted pages, such as attachment pages, while 
 * Configure "Max Image Preview" settings.
 * Control meta robots for author archives.
 * Customize meta robots for individual entries.
+* Generate an `llms.txt` file for AI assistants.
+* Import SEO titles and descriptions from other SEO plugins (Yoast SEO, All in One SEO, Rank Math, SEOPress).
 * Include meta descriptions for each entry.
 * Add meta descriptions for the homepage when displaying posts.
 * Insert custom HTML code after the &lt;BODY&gt; tag.
@@ -49,10 +51,12 @@ You can prevent the indexing of unwanted pages, such as attachment pages, while 
 * Redirect attachment pages to their parent (or the main page).
 * Remove category prefixes from URLs.
 * Remove tag prefixes from URLs.
+* Serve internal search results and empty archives with a `noindex, follow` robots meta tag.
 * Set a default og:image for the site.
 * Set "Max Snippet" options.
 * Set "Max Video Preview" options.
 * Set a unique HTML title for individual entries.
+* Provide an XML sitemap including images.
 
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
@@ -97,7 +101,9 @@ There are 3 ways to install this plugin:
 
 = Why should I change the title? =
 
-I'm not sure... but we have to do it sometimes.= I have a problem with the plugin, or I want to suggest a feature. Where can I do this? =
+I'm not sure... but we have to do it sometimes.
+
+= I have a problem with the plugin, or I want to suggest a feature. Where can I do this? =
 
 You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-seo-improvements/#new-topic-0), but please add your ticket to [Github Issues](https://github.com/iworks/simple-seo-improvements/issues/new).
 
@@ -111,7 +117,7 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-s
 
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
-= 2.4.0 - 2026-xx-xx =
+= 2.4.0 - 2026-12-05 =
 * **New Feature**: Added an SEO meta importer (Tools -> SEO Import): one-way copy of titles and descriptions from Yoast SEO, All in One SEO, Rank Math and SEOPress. Source data is never modified; existing values are only overwritten on explicit request.
 * **New Feature**: Added optional `noindex, follow` robots meta output for internal search results and for empty archive pages (term, date, author archives with no entries).
 * **New Feature**: Added `llms.txt` generation (served dynamically at /llms.txt): site name, description, and lists of pages and public post types for AI assistants.
@@ -209,9 +215,4 @@ Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.
 * Translation placeholders has been added.
 
 For older releases (below 2.2.0), see the [changelog](https://github.com/iworks/simple-seo-improvements/blob/master/CHANGELOG.md) on GitHub.
-
-== Upgrade Notice ==
-
-= 2.1.0 =
-After the upgrade please visit the settings page and LocalBusiness Page to select a country.
 
