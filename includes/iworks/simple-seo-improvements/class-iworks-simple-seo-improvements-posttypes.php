@@ -145,7 +145,7 @@ class iworks_simple_seo_improvements_posttypes extends iworks_simple_seo_improve
 			return false;
 		}
 		if ( is_singular() ) {
-			return true;
+			return $this->is_post_type_viewable_on_front_end();
 		}
 		if ( is_home() ) {
 			return true;
@@ -249,6 +249,9 @@ class iworks_simple_seo_improvements_posttypes extends iworks_simple_seo_improve
 		if ( is_admin() || ! is_singular() ) {
 			return $content;
 		}
+		if ( ! $this->is_post_type_viewable_on_front_end() ) {
+			return $content;
+		}
 		$this->check_option_object();
 		/**
 		 * Google
@@ -302,6 +305,9 @@ class iworks_simple_seo_improvements_posttypes extends iworks_simple_seo_improve
 		);
 		$post_types = get_post_types( $args );
 		foreach ( $post_types as $post_type ) {
+			if ( ! $this->is_post_type_viewable_on_front_end( $post_type ) ) {
+				continue;
+			}
 			if ( 'force' === $this->options->get_option( $post_type . '_mode' ) ) {
 				continue;
 			}

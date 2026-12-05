@@ -106,6 +106,12 @@ Every file: ABSPATH guard + own `require_once` of
 
 - **`class-iworks-simple-seo-improvements-posttypes.php`** — registers
   per-post-type meta boxes / settings bridges (robots mode per entry).
+  Front-end output (title, meta description, robots, OG) and the metabox
+  are gated by `is_post_type_viewable_on_front_end()` (base abstract,
+  mirrors core's `is_post_type_viewable()`): custom post types with
+  `publicly_queryable = false` (e.g. iWorks map) get no metabox, no
+  per-type options and no front-end SEO output; built-in `page` (core
+  registers it `publicly_queryable = false`) is unaffected.
 - **`class-taxonomies.php`** — taxonomy term meta: HTML title, HTML
   description, robots checkboxes per term.
 - **`class-iworks-simple-seo-improvements-archives.php`** — robots for

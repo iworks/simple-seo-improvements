@@ -291,14 +291,15 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 		 */
 		$post_types = array(
 			'any_post_type' => (object) array(
-				'name'            => 'any_post_type',
-				'label'           => __( 'Any post type', 'simple-seo-improvements' ),
-				'labels'          => (object) array(
+				'name'               => 'any_post_type',
+				'label'              => __( 'Any post type', 'simple-seo-improvements' ),
+				'labels'             => (object) array(
 					'singular_name' => __( 'Any post type', 'simple-seo-improvements' ),
 					'archives'      => __( 'Any post type archive', 'simple-seo-improvements' ),
 				),
-				'has_archive'     => true,
-				'capability_type' => 'any',
+				'has_archive'        => true,
+				'publicly_queryable' => true,
+				'capability_type'    => 'any',
 			),
 		);
 		/**
@@ -313,6 +314,16 @@ class iworks_simple_seo_improvements extends iworks_simple_seo_improvements_base
 			);
 		}
 		foreach ( $post_types as $post_type_slug => $post_type ) {
+			/**
+			 * skip post types not viewable on the front end
+			 * (e.g. registered with publicly_queryable = false)
+			 *
+			 * @since 2.3.8
+			 */
+			$object = get_post_type_object( $post_type->name );
+			if ( is_object( $object ) && empty( $object->publicly_queryable ) && empty( $object->_builtin ) ) {
+				continue;
+			}
 			/**
 			 *  settings for attachements
 			*/

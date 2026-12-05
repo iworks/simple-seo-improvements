@@ -292,6 +292,30 @@ abstract class iworks_simple_seo_improvements_base_abstract {
 	}
 
 	/**
+	 * Check if the current post type is viewable on the front end.
+	 *
+	 * Mirrors core's is_post_type_viewable(): built-in types (like "page",
+	 * registered by core with publicly_queryable = false) count as viewable
+	 * when public, while custom types must set publicly_queryable = true.
+	 *
+	 * @since 2.3.8
+	 * @param string|null $post_type Optional post type name; defaults to the current post type.
+	 * @return bool True when the post type is viewable on the front end.
+	 */
+	protected function is_post_type_viewable_on_front_end( $post_type = null ) {
+		$name = $post_type ? $post_type : get_post_type();
+		if ( empty( $name ) ) {
+			return false;
+		}
+		$object = get_post_type_object( $name );
+		if ( ! is_object( $object ) ) {
+			return false;
+		}
+		$builtin = ! empty( $object->_builtin );
+		return ! empty( $object->publicly_queryable ) || ( $builtin && ! empty( $object->public ) );
+	}
+
+	/**
 	 * check option object
 	 *
 	 * @since 2.3.0

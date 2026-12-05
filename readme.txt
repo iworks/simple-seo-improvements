@@ -112,11 +112,13 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-s
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
 = 2.3.8 - 2026-xx-xx =
+* **Bugfix**: Fixed LocalBusiness meta saving missing the capability check and autosave/revision guards.
 * **Bugfix**: Fixed empty `<link rel="icon">` tags being printed when the default site icon attachment was missing or broken.
 * **Bugfix**: Fixed robots.txt Allow/Disallow options losing line breaks when saved (`sanitize_text_field` was applied instead of `sanitize_textarea_field`), which merged all entries into one invalid line.
 * **Bugfix**: Fixed the "Other profiles" (sameAs) and "Home meta description" textareas losing line breaks when saved.
 * **Bugfix**: Fixed `bun run update-libs` pulling the main repository instead of the vendored libraries (missing `git -C`).
-* **Improvement**: Added a unit test suite (326 tests) covering sanitization, save flows, XSS resistance of config fields, per-post and per-term data, status changes, and the external-links feature.
+* **Improvement**: Custom post types registered with `publicly_queryable = false` are now skipped entirely: no metabox, no per-type options, and no front-end SEO output (title, meta description, robots, Open Graph). Built-in `page` is unaffected.
+* **Improvement**: Added a unit test suite (332 tests) covering sanitization, save flows, XSS resistance of config fields, per-post and per-term data, status changes, and the external-links feature.
 * **Update**: Bumped the [iWorks Options](https://github.com/iworks/wordpress-options-class) library to 3.1.2 and the [iWorks Rate](https://github.com/iworks/iworks-rate) library to 2.3.3 (security improvements).
 * **Improvement**: Tested up to WordPress 7.2.
 

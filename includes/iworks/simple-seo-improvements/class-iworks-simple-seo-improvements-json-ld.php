@@ -1452,6 +1452,9 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 	 * @return void
 	 */
 	public function action_save_post_local_business_fields( $post_id, $post, $update ) {
+		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
 		if ( ! $this->check_is_local_business_page( $post_id ) ) {
 			return;
 		}
@@ -1462,6 +1465,9 @@ class iworks_simple_seo_improvements_json_ld extends iworks_simple_seo_improveme
 			wp_unslash( $_POST[ $this->get_local_business_nonce_name() ] ),
 			$this->get_local_business_nonce_action()
 		) ) {
+			return;
+		}
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
 		}
 		$value = isset( $_POST[ $this->meta_field_local_business ] ) ? wp_unslash( $_POST[ $this->meta_field_local_business ] ) : array();
