@@ -58,6 +58,16 @@ class iworks_simple_seo_improvements_posttypes extends iworks_simple_seo_improve
 	public function action_init_set_options() {
 		$this->check_option_object();
 		$this->set_robots_options();
+		/**
+		 * Sitemap Control integration: contribute per-entry "noindex"
+		 * IDs to its excluded-post-IDs filter.
+		 *
+		 * The filter only fires when Sitemap Control's
+		 * "respect noindex" option is enabled.
+		 *
+		 * @since 2.4.0
+		 */
+		add_filter( 'sitemap_control_excluded_post_ids', array( $this, 'filter_sitemap_control_excluded_post_ids' ), 10, 2 );
 	}
 
 	/**
@@ -441,6 +451,59 @@ class iworks_simple_seo_improvements_posttypes extends iworks_simple_seo_improve
 			return $this->get_data( $post_id );
 		}
 		return $this->get_data( get_the_ID() );
+	}
+
+	/**
+	 * Add per-entry "noindex" IDs to the Sitemap Control exclusion set.
+	 *
+	 * Filter callback for `sitemap_control_excluded_post_ids`; runs the
+	 * bulk noindex lookup for the requested post type.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param int[]  $ids       Excluded post IDs so far.
+	 * @param string $post_type Post type being queried.
+	 * @return int[] Merged exclusion set.
+	 */
+	public function filter_sitemap_control_excluded_post_ids( $ids, $post_type ) {
+		return array_values(
+			array_unique(
+				array_merge(
+					array_map( 'intval', (array) $ids ),
+					self::get_noindex_post_ids( $post_type )
+				)
+			)
+		);
+	}
+
+	/**
+	 * Get IDs of posts marked "noindex" per entry.
+	 *
+	 * Bulk helper for integrations (e.g. the Sitemap Control plugin):
+	 * returns post IDs whose per-entry robots meta enables noindex.
+	 * Global "force" mode settings are not included.
+	 *
+	 * @since 2.4.0
+	 *
+	 * @param string $post_type Post type to look up.
+	 * @return int[] Post IDs with per-entry noindex (possibly empty).
+	 */
+	public static function get_noindex_post_ids( $post_type ) {
+		$options = get_iworks_simple_seo_improvements_options();
+		if ( 'no' === $options->get_option( 'post_types' ) ) {
+			return array();
+		}
+		$local_args = array(
+			'fields'       => 'ids',
+			'meta_key'     => 'iworks_simple_seo_improvements',
+			'meta_value'   => 's:7:"noindex";i:1;',
+			'meta_compare' => 'LIKE',
+			'nopaging'     => true,
+			'post_status'  => 'any',
+			'post_type'    => $post_type,
+		);
+		$query = new WP_Query( $local_args );
+		return isset( $query->posts ) ? array_map( 'intval', (array) $query->posts ) : array();
 	}
 }
 
