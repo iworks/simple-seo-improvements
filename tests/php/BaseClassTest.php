@@ -30,6 +30,10 @@ final class BaseClassTest extends TestCase {
 		$this->assertNull( $c->get_version() );
 	}
 
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
 	public function test_get_version_dev_mode_random_but_bounded() {
 		if ( ! defined( 'IWORKS_DEV_MODE' ) ) {
 			define( 'IWORKS_DEV_MODE', true );

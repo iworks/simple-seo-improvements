@@ -45,7 +45,12 @@ if ( ! function_exists( 'get_post_type' ) ) {
 }
 if ( ! function_exists( 'get_the_ID' ) ) {
 	function get_the_ID() {
-		return $GLOBALS['test_get_the_ID'] ?? 0;
+		// Compatible with both stub conventions: our test_get_the_ID and
+		// LocalBusinessTest's test_current_post_id.
+		if ( isset( $GLOBALS['test_get_the_ID'] ) ) {
+			return $GLOBALS['test_get_the_ID'];
+		}
+		return isset( $GLOBALS['test_current_post_id'] ) ? $GLOBALS['test_current_post_id'] : 0;
 	}
 }
 if ( ! function_exists( 'get_the_excerpt' ) ) {

@@ -176,3 +176,49 @@ feature; Rank Math does not offer it.
   reuses the existing "write to site root" pattern from the sitemap work.
 - **Failure mode:** if the root is not writable, show an admin notice with
   the copy-paste content instead of failing silently.
+
+### Spec 4 (planned): replace the `iworks_simple_seo_improvements` meta array with separate meta values
+
+**Why:** per-post SEO data (title, description, robots flags) is stored as
+one serialized array in the single meta key `iworks_simple_seo_improvements`
+(`$field_name` in base-abstract). Costs of the array:
+
+- `get_noindex_post_ids()` (posttypes, ~line 494) finds noindex posts with
+  `meta_value LIKE 's:7:"noindex";i:1;'` — a serialized-structure grep that
+  is fragile (format changes break it silently) and cannot use an index.
+- The importer (`import_one()`) must decode/re-encode the whole array to
+  touch one field; same for every save.
+- Serialized arrays in meta are an object-injection/deprecation hazard and
+  awkward for direct SQL or external tools.
+
+**Target keys** (prefix `iworks_ssi_`, matching the option prefix):
+
+| Array key      | New meta key              | Type   |
+| -------------- | ------------------------- | ------ |
+| `title`        | `iworks_ssi_title`        | string |
+| `description`  | `iworks_ssi_description`  | string |
+| `robots` flags | `iworks_ssi_robots`       | CSV string, e.g. `noindex,nofollow` |
+
+Rationale for a CSV `robots` meta instead of one meta per flag: one indexed
+query still answers "noindex posts" via `meta_key = iworks_ssi_robots` +
+`meta_value LIKE 'noindex%'` is not needed — keep a dedicated
+`iworks_ssi_noindex` (0/1) derived at save time for the sitemap query, and
+store the remaining flags as CSV. `get_noindex_post_ids()` then becomes
+`meta_key = iworks_ssi_noindex, meta_value = 1` (indexed, exact).
+
+**Migration strategy (no breaking change):**
+
+1. Read path: helpers `get_post_seo_value( $post_id, $key )` read the new
+   key first, fall back to the legacy array (kept read-only, never deleted).
+2. Write path: save flows write only the new keys.
+3. Lazy conversion: when a legacy array is detected on read, convert it to
+   the new keys in the same request (once per post; cheap, no cron needed —
+   but optionally batch-convert via WP-CLI for large sites).
+4. Legacy array stays in place untouched for rollback safety; a future
+   major version may offer a cleanup tool.
+
+**Scope of changes:** base-abstract (`$field_name` helpers), posttypes
+(metabox fields, save flow, `get_noindex_post_ids`), importer
+(`import_one()` target keys), json-ld read path, sitemap noindex query,
+`SecurityBridgeTest`/`SaveDataTest`/`ImporterTest` updates, plus new tests
+for the read-fallback and lazy conversion.

@@ -16,7 +16,12 @@ require_once __DIR__ . '/../../includes/iworks/simple-seo-improvements/class-iwo
  */
 if ( ! function_exists( 'get_the_ID' ) ) {
 	function get_the_ID() {
-		return isset( $GLOBALS['test_current_post_id'] ) ? $GLOBALS['test_current_post_id'] : 0;
+		// Compatible with both stub conventions: LocalBusinessTest's
+		// test_current_post_id and PubliclyQueryableTest's test_get_the_ID.
+		if ( isset( $GLOBALS['test_current_post_id'] ) ) {
+			return $GLOBALS['test_current_post_id'];
+		}
+		return isset( $GLOBALS['test_get_the_ID'] ) ? $GLOBALS['test_get_the_ID'] : 0;
 	}
 }
 if ( ! function_exists( 'get_permalink' ) ) {

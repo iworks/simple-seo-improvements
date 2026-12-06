@@ -117,6 +117,9 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/simple-s
 
 Project maintained on GitHub at [iworks/simple-seo-improvements](https://github.com/iworks/simple-seo-improvements).
 
+= 2.4.1 - 2026-xx-xx =
+* **New Feature**: Sitemap integration: per-entry "noindex" post IDs are now contributed to the [Sitemap Control](https://wordpress.org/plugins/wp-sitemap-control/) plugin via its `sitemap_control_excluded_post_ids` filter, so entries marked "noindex" can be automatically removed from the sitemap (enable "Respect noindex" in Sitemap Control settings).
+
 = 2.4.0 - 2026-12-05 =
 * **Improvement**: LocalBusiness structured data now supports the fields requested in [#3](https://github.com/iworks/simple-seo-improvements/issues/3): `priceRange` (text field) and `image` (media library picker, emitted as an `ImageObject` with dimensions and caption). `OpeningHoursSpecification` has been available since 2.0.0.
 * **Bugfix**: Fixed a dangling `breadcrumb` JSON-LD reference on pages with a featured thumbnail: the `WebPage` node pointed to a non-existent `{permalink}#breadcrumb` id instead of the actual `BreadcrumbList` node (`{home}#breadcrumb`), which made Google Search Console report a critical "missing field: itemListElement" error. Fixes [#18](https://github.com/iworks/simple-seo-improvements/issues/18). Props for [anoriell - Katarzyna Janoska](https://github.com/anoriell).
